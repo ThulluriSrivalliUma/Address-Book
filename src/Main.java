@@ -1,9 +1,52 @@
 import java.util.LinkedList;
+import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args){
+    public static void main(String[] args) {
         System.out.println("Welcome to Address Book Program in AddressBookMain class on Master Branch");
-        Contact c1= new Contact("Abc","Xyz","AB123","Abcd","Telangana","1234567890","abc@123",11111);
-        System.out.println(c1);
+        Scanner sc = new Scanner(System.in);
+        AddressBook addressBook = new AddressBook();
+        boolean running = true;
+        while (running) {
+            System.out.println("Address ook Menu: ");
+            System.out.println("1. Add Contact ");
+            System.out.println("2. Display contact ");
+            System.out.println("3. Exit ");
+            System.out.println("Enter the choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    System.out.println("Enter First name: ");
+                    String firstName = sc.nextLine();
+                    System.out.println("Enter Last name: ");
+                    String lastName = sc.nextLine();
+                    System.out.println("Enter Address: ");
+                    String address = sc.nextLine();
+                    System.out.println("Enter City: ");
+                    String city = sc.nextLine();
+                    System.out.println("Enter State: ");
+                    String state = sc.nextLine();
+                    System.out.println("Enter Phone number: ");
+                    String phoneNumber = sc.nextLine();
+                    System.out.println("Enter Email: ");
+                    String email = sc.nextLine();
+                    System.out.println("Enter Zip code: ");
+                    int zipCode = sc.nextInt();
+                    Contact contact = new Contact(firstName, lastName, address, city, state, phoneNumber, email, zipCode);
+                    addressBook.addContact(contact);
+                    break;
+                case 2:
+                    addressBook.diaplayContacts();
+                    break;
+                case 3:
+                    running = false;
+                    System.out.println("Exiting Address Book.");
+                    break;
+                default:
+                    System.out.println("Enter a valid number.");
+
+            }
+        }
     }
 }
