@@ -11,7 +11,8 @@ public class Main {
             System.out.println("Address ook Menu: ");
             System.out.println("1. Add Contact ");
             System.out.println("2. Display contact ");
-            System.out.println("3. Exit ");
+            System.out.println("3. Edit existing contact ");
+            System.out.println("4. Exit ");
             System.out.println("Enter the choice: ");
             int choice = sc.nextInt();
             sc.nextLine();
@@ -40,6 +41,11 @@ public class Main {
                     addressBook.diaplayContacts();
                     break;
                 case 3:
+                    System.out.println("Enter the first name of the contact to edit: ");
+                    String nameToEdit=sc.nextLine();
+                    addressBook.editContact(nameToEdit);
+                    break;
+                case 4:
                     running = false;
                     System.out.println("Exiting Address Book.");
                     break;
