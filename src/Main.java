@@ -1,4 +1,3 @@
-import java.util.LinkedList;
 import java.util.Scanner;
 
 public class Main {
@@ -12,7 +11,8 @@ public class Main {
             System.out.println("1. Add Contact ");
             System.out.println("2. Display contact ");
             System.out.println("3. Edit existing contact ");
-            System.out.println("4. Exit ");
+            System.out.println("4. Deleting existing contact ");
+            System.out.println("5. Exit ");
             System.out.println("Enter the choice: ");
             int choice = sc.nextInt();
             sc.nextLine();
@@ -46,6 +46,11 @@ public class Main {
                     addressBook.editContact(nameToEdit);
                     break;
                 case 4:
+                    System.out.println("Enter the first name of the contact to delete: ");
+                    String nameToDelete=sc.nextLine();
+                    addressBook.deleteContact(nameToDelete);
+                    break;
+                case 5:
                     running = false;
                     System.out.println("Exiting Address Book.");
                     break;

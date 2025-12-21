@@ -19,6 +19,16 @@ public class AddressBook {
             }
         }
     }
+    public void  deleteContact(String name){
+        for (int i=0;i<contacts.size();i++) {
+            if (contacts.get(i).getFirstName().equalsIgnoreCase(name)) {
+                contacts.remove(i);
+                System.out.println("Contact Removed Successfully.");
+                return;
+            }
+        }
+        System.out.println("Contact not found.");
+    }
     public void editContact (String name){
         for (Contact contact : contacts) {
             if (contact.getFirstName().equalsIgnoreCase(name)) {
