@@ -81,6 +81,7 @@ public class Contact {
     public void setPinCode(int pinCode) {
         this.pinCode = pinCode;
     }
+
     @Override
     public String toString() {
         return "Contact{" +

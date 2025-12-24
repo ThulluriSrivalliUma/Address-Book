@@ -7,7 +7,7 @@ public class Main {
         AddressBook addressBook = new AddressBook();
         boolean running = true;
         while (running) {
-            System.out.println("Address ook Menu: ");
+            System.out.println("Address Book Menu: ");
             System.out.println("1. Add Contact ");
             System.out.println("2. Display contact ");
             System.out.println("3. Edit existing contact ");
@@ -34,6 +34,7 @@ public class Main {
                     String email = sc.nextLine();
                     System.out.println("Enter Zip code: ");
                     int zipCode = sc.nextInt();
+                    sc.nextLine();
                     Contact contact = new Contact(firstName, lastName, address, city, state, phoneNumber, email, zipCode);
                     addressBook.addContact(contact);
                     break;
