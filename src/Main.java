@@ -1,11 +1,54 @@
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Address Book Program in AddressBookMain class on Master Branch");
         Scanner sc = new Scanner(System.in);
-        AddressBook addressBook = new AddressBook();
+        Map<String,AddressBook> addressBookMap=new HashMap<>();
         boolean running = true;
+
+        while (running) {
+            System.out.println("Select the type of Address book");
+            System.out.println("1. Add New Address book");
+            System.out.println("2. Select Address book");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            int choice=sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Address Book Name: ");
+                    String bookName=sc.nextLine();
+                    if (addressBookMap.containsKey(bookName)) {
+                        System.out.println("Address Book contains this name already.");
+                    } else {
+                        addressBookMap.put(bookName,new AddressBook());
+                        System.out.println("Address Book created successfully.");
+                    }
+                    break;
+                case 2:
+                    System.out.print("Enter Address Book Name to select: ");
+                    String selectedBook=sc.nextLine();
+                    AddressBook addressBook=addressBookMap.get(selectedBook);
+                    if (addressBook==null) {
+                        System.out.println("Address Book not found.");
+                    } else {
+                        addressBookMenu(addressBook,sc);
+                    }
+                    break;
+                case 3:
+                    running=false;
+                    System.out.println("Exiting Address Book System.");
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+        private static void addressBookMenu(AddressBook addressBook, Scanner sc) {
+        boolean running =true;
         while (running) {
             System.out.println("Address Book Menu: ");
             System.out.println("1. Add Contact ");
@@ -14,26 +57,26 @@ public class Main {
             System.out.println("4. Deleting existing contact ");
             System.out.println("5. Exit ");
             System.out.println("Enter the choice: ");
-            int choice = sc.nextInt();
+            int choice =sc.nextInt();
             sc.nextLine();
             switch (choice) {
                 case 1:
                     System.out.println("Enter First name: ");
-                    String firstName = sc.nextLine();
+                    String firstName=sc.nextLine();
                     System.out.println("Enter Last name: ");
-                    String lastName = sc.nextLine();
+                    String lastName=sc.nextLine();
                     System.out.println("Enter Address: ");
-                    String address = sc.nextLine();
+                    String address=sc.nextLine();
                     System.out.println("Enter City: ");
-                    String city = sc.nextLine();
+                    String city=sc.nextLine();
                     System.out.println("Enter State: ");
-                    String state = sc.nextLine();
+                    String state=sc.nextLine();
                     System.out.println("Enter Phone number: ");
-                    String phoneNumber = sc.nextLine();
+                    String phoneNumber=sc.nextLine();
                     System.out.println("Enter Email: ");
-                    String email = sc.nextLine();
+                    String email=sc.nextLine();
                     System.out.println("Enter Zip code: ");
-                    int zipCode = sc.nextInt();
+                    int zipCode=sc.nextInt();
                     sc.nextLine();
                     Contact contact = new Contact(firstName, lastName, address, city, state, phoneNumber, email, zipCode);
                     addressBook.addContact(contact);
@@ -57,7 +100,6 @@ public class Main {
                     break;
                 default:
                     System.out.println("Enter a valid number.");
-
             }
         }
     }
