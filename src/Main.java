@@ -5,9 +5,9 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Address Book Program in AddressBookMain class on Master Branch");
-        Scanner sc = new Scanner(System.in);
+        Scanner sc=new Scanner(System.in);
         Map<String,AddressBook> addressBookMap=new HashMap<>();
-        boolean running = true;
+        boolean running=true;
 
         while (running) {
             System.out.println("Select the type of Address book");
@@ -48,14 +48,16 @@ public class Main {
         }
     }
         private static void addressBookMenu(AddressBook addressBook, Scanner sc) {
-        boolean running =true;
+        boolean running=true;
         while (running) {
             System.out.println("Address Book Menu: ");
             System.out.println("1. Add Contact ");
             System.out.println("2. Display contact ");
             System.out.println("3. Edit existing contact ");
             System.out.println("4. Deleting existing contact ");
-            System.out.println("5. Exit ");
+            System.out.println("5. Count by City ");
+            System.out.println("6. Count by State ");
+            System.out.println("7. Exit ");
             System.out.println("Enter the choice: ");
             int choice =sc.nextInt();
             sc.nextLine();
@@ -78,7 +80,7 @@ public class Main {
                     System.out.println("Enter Zip code: ");
                     int zipCode=sc.nextInt();
                     sc.nextLine();
-                    Contact contact = new Contact(firstName, lastName, address, city, state, phoneNumber, email, zipCode);
+                    Contact contact=new Contact(firstName, lastName, address, city, state, phoneNumber, email, zipCode);
                     addressBook.addContact(contact);
                     break;
                 case 2:
@@ -95,7 +97,20 @@ public class Main {
                     addressBook.deleteContact(nameToDelete);
                     break;
                 case 5:
-                    running = false;
+                    System.out.println("Enter City to count contacts: ");
+                    String cityToCount=sc.nextLine();
+                    int countCity=addressBook.countByCity(cityToCount);
+                    System.out.println("Number of contacts in "+cityToCount+": "+countCity);
+                    break;
+
+                case 6:
+                    System.out.println("Enter State to count contacts: ");
+                    String stateToCount=sc.nextLine();
+                    int countState=addressBook.countByState(stateToCount);
+                    System.out.println("Number of contacts in "+stateToCount+": "+countState);
+                    break;
+                case 7:
+                    running=false;
                     System.out.println("Exiting Address Book.");
                     break;
                 default:
