@@ -68,4 +68,29 @@ public class AddressBook {
         }
         return count;
     }
+    public void SortByNameForCity(String city){
+        ArrayList<Contact> cityContacts=new ArrayList<>();
+        for(Contact contact:contacts){
+            if(contact.getCity().equalsIgnoreCase(city)){
+                cityContacts.add(contact);
+            }
+        }
+        if(cityContacts.isEmpty()){
+            System.out.println("No contacts found for city: "+city);
+            return;
+        }
+        for(int i=0;i<cityContacts.size()-1;i++){
+            for(int j=i+1;j<cityContacts.size();j++){
+                if(cityContacts.get(i).getFirstName().compareToIgnoreCase(cityContacts.get(j).getFirstName())>0){
+                    Contact temp=cityContacts.get(i);
+                    cityContacts.set(i,cityContacts.get(j));
+                    cityContacts.set(j,temp);
+                }
+            }
+        }
+        System.out.println("Contacts in "+city+" sorted alphabetically:");
+        for(Contact contact:cityContacts){
+            System.out.println(contact);
+        }
+    }
 }

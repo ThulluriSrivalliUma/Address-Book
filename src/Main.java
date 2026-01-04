@@ -57,7 +57,8 @@ public class Main {
             System.out.println("4. Deleting existing contact ");
             System.out.println("5. Count by City ");
             System.out.println("6. Count by State ");
-            System.out.println("7. Exit ");
+            System.out.println("7. Contacts sorted by City name");
+            System.out.println("8. Exit ");
             System.out.println("Enter the choice: ");
             int choice =sc.nextInt();
             sc.nextLine();
@@ -110,6 +111,11 @@ public class Main {
                     System.out.println("Number of contacts in "+stateToCount+": "+countState);
                     break;
                 case 7:
+                    System.out.println("Enter City name: ");
+                    String cityName=sc.nextLine();
+                    addressBook.SortByNameForCity(cityName);
+                    break;
+                case 8:
                     running=false;
                     System.out.println("Exiting Address Book.");
                     break;
