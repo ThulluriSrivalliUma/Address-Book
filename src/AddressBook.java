@@ -17,7 +17,15 @@ public class AddressBook {
         System.out.println("Contact Added to Address Book: "+bookName+" ("+bookType+")");
     }
 
-    public void diaplayContacts(){
+    public String getBookType() {
+        return bookType;
+    }
+
+    public int getContactsCount(){
+        return contacts.size();
+    }
+
+    public void displayContacts(){
         if (contacts.isEmpty()){
             System.out.println("No contacts are available.");
         } else {

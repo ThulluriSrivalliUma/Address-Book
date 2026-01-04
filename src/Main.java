@@ -13,7 +13,8 @@ public class Main {
             System.out.println("Select the type of Address book");
             System.out.println("1. Add New Address book");
             System.out.println("2. Select Address book");
-            System.out.println("3. Exit");
+            System.out.println("3. Count contacts by Address Book Type");
+            System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
             int choice=sc.nextInt();
             sc.nextLine();
@@ -41,6 +42,9 @@ public class Main {
                     }
                     break;
                 case 3:
+                    contactsByType(addressBookMap,sc);
+                    break;
+                case 4:
                     running=false;
                     System.out.println("Exiting Address Book System.");
                     break;
@@ -87,7 +91,7 @@ public class Main {
                     addressBook.addContact(contact);
                     break;
                 case 2:
-                    addressBook.diaplayContacts();
+                    addressBook.displayContacts();
                     break;
                 case 3:
                     System.out.println("Enter the first name of the contact to edit: ");
@@ -125,5 +129,16 @@ public class Main {
                     System.out.println("Enter a valid number.");
             }
         }
+    }
+    private static void contactsByType(Map<String,AddressBook> addressBookMap, Scanner sc) {
+        System.out.print("Enter Address Book Type to count contacts (Family/Friends/Profession): ");
+        String type=sc.nextLine();
+        int totalCount=0;
+        for (AddressBook book:addressBookMap.values()) {
+            if (book.getBookType().equalsIgnoreCase(type)) {
+                totalCount+=book.getContactsCount();
+            }
+        }
+        System.out.println("Total contacts in Address Books of type " + type + ": " + totalCount);
     }
 }
