@@ -2,12 +2,19 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AddressBook {
+    String bookName;
+    String bookType;
     ArrayList<Contact> contacts=new ArrayList<>();
     Scanner sc=new Scanner(System.in);
 
+    public AddressBook(String bookName, String bookType) {
+        this.bookName = bookName;
+        this.bookType = bookType;
+    }
+
     public void addContact(Contact contact){
         contacts.add(contact);
-        System.out.println("Contact Added");
+        System.out.println("Contact Added to Address Book: "+bookName+" ("+bookType+")");
     }
 
     public void diaplayContacts(){

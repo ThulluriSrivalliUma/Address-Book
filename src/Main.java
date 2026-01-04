@@ -21,10 +21,12 @@ public class Main {
                 case 1:
                     System.out.print("Enter Address Book Name: ");
                     String bookName=sc.nextLine();
-                    if (addressBookMap.containsKey(bookName)) {
+                    System.out.print("Enter Address Book Type (Family/Friends/Profession): ");
+                    String bookType=sc.nextLine();
+                    if (addressBookMap.containsKey(bookName)){
                         System.out.println("Address Book contains this name already.");
-                    } else {
-                        addressBookMap.put(bookName,new AddressBook());
+                    } else{
+                        addressBookMap.put(bookName,new AddressBook(bookName,bookType));
                         System.out.println("Address Book created successfully.");
                     }
                     break;
